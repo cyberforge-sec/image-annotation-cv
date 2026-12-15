@@ -32,7 +32,11 @@ Labels drive model quality. A loose box teaches the model the wrong extent. A mi
 
 ## Annotation Examples
 
-Rendered samples are in `figures/annotated_samples/` (green = this annotation, red = COCO ground truth) for the first 8 curated images. The CVAT editor mid-annotation is shown in `screenshots/annotation-editor-rectangle.jpg`.
+Rendered samples are in `figures/annotated_samples/` for the first 8 curated images. Green boxes are this annotation; red boxes are COCO ground truth.
+
+![First curated image: green boxes are this annotation, red boxes are COCO ground truth](figures/annotated_samples/000000001532.png)
+
+![Second curated image, bus scene with crowd annotations](figures/annotated_samples/000000001584.png)
 
 ## Quality Assessment
 
@@ -68,6 +72,14 @@ I finished all 400 curated images: 3,601 boxes in `data/exports/annotations_coco
 - Person precision stops at 0.677 in dense-crowd images. One truck box also extends 5 px past the right edge in `000000007386.jpg` (`reports/validation_errors.csv`)
 
 ## Screenshots
+
+![Task list: 8 done / 8 total](screenshots/tasks-list-8-done.jpg)
+
+![Task detail, jobs 8 to 6 completed](screenshots/task-detail-jobs-top.jpg)
+
+![Task detail, jobs 5 to 1 completed](screenshots/task-detail-jobs-bottom.jpg)
+
+![Job 1 editor on the first image, seven car boxes visible](screenshots/job1-frame0-annotated.jpg)
 
 - `screenshots/tasks-list-8-done.jpg`: task list. Task #1 shows "8 done / 8 total" with a full progress bar
 - `screenshots/task-detail-jobs-top.jpg`: task detail page, jobs 8-6. Stage `acceptance`, state `completed`, assignee `adiva`
