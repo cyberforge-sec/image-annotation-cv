@@ -40,7 +40,7 @@ def main() -> int:
     fig, ax = plt.subplots(figsize=(9, 4.2))
     bars = ax.bar(classes, [per_class[c] for c in classes], color=ACCENT, width=0.62)
     bar_labels(ax, bars)
-    ax.set_title("Annotated boxes per class (3,601 total)")
+    ax.set_title(f"Annotated boxes per class ({sum(per_class.values()):,} total)")
     ax.set_ylabel("boxes")
     ax.set_ylim(0, max(per_class.values()) * 1.15)
     fig.tight_layout()

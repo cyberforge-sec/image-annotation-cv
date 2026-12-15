@@ -1,6 +1,6 @@
 # Image Annotation & Dataset Quality Assessment
 
-> Status: completed. I annotated 400/400 images in CVAT across 8 jobs (3,601 boxes) and audited the result against official COCO ground truth. The Quality Assessment section has the numbers.
+> Status: completed. I annotated 400/400 images in CVAT across 8 jobs (3,603 boxes) and audited the result against official COCO ground truth. The Quality Assessment section has the numbers.
 
 ## Project Overview
 
@@ -13,7 +13,7 @@ Labels drive model quality. A loose box teaches the model the wrong extent. A mi
 ## Dataset Information
 
 - Source: Microsoft COCO val2017 (see `data/DATASET_SOURCE.md` for license and download instructions)
-- Curated subset: 400 images, stratified across 6 classes: person, bicycle, car, motorcycle, bus, truck (1,827 person / 840 car / 251 motorcycle / 236 truck / 226 bus / 221 bicycle boxes in the final annotation)
+- Curated subset: 400 images, stratified across 6 classes: person, bicycle, car, motorcycle, bus, truck (1,830 person / 839 car / 251 motorcycle / 236 truck / 226 bus / 221 bicycle boxes in the final annotation)
 - Raw images are not redistributed in this repository
 
 ## Annotation Methodology
@@ -56,18 +56,18 @@ Final audit (400 images, IoU >= 0.5, greedy matching per image/class):
 
 ![Images by boxes per image](reports/chart_boxes_per_image.png)
 
-**Overall: Precision 0.713 · Recall 0.764 · F1 0.738 · mean matched IoU 0.812** (TP=2,569, FP=1,032, FN=795).
-Validation found exactly 1 remaining bounds error in 3,601 boxes (one truck box 5 px beyond the right edge in `000000007386.jpg`; see `reports/validation_errors.csv`), and zero duplicates. Full detail: `reports/qa_report.md`, `reports/qa_per_class.csv`, `reports/qa_errors.csv`, `reports/chart_precision_recall.png`, `reports/chart_boxes_per_class.png`, `reports/chart_boxes_per_image.png`, `reports/statistics_summary.md`.
+**Overall: Precision 0.714 · Recall 0.765 · F1 0.739 · mean matched IoU 0.811** (TP=2,573, FP=1,030, FN=791).
+Validation found zero errors in 3,603 boxes: no bounds failures and zero duplicates (`reports/validation_errors.csv`). Full detail: `reports/qa_report.md`, `reports/qa_per_class.csv`, `reports/qa_errors.csv`, `reports/chart_precision_recall.png`, `reports/chart_boxes_per_class.png`, `reports/chart_boxes_per_image.png`, `reports/statistics_summary.md`.
 
 ## Results
 
-I finished all 400 curated images: 3,601 boxes in `data/exports/annotations_coco.json`. Bus, motorcycle, and truck scored strongest (F1 0.88, 0.80, 0.78). Bicycle scored weakest (F1 0.655) because I missed 81 distant bikes. Person precision (0.677) suffered in dense crowds. I boxed crowd-edge figures that the ground truth does not separate.
+I finished all 400 curated images: 3,603 boxes in `data/exports/annotations_coco.json`. Bus, motorcycle, and truck scored strongest (F1 0.88, 0.80, 0.78). Bicycle scored weakest (F1 0.655) because I missed 81 distant bikes. Person precision (0.678) suffered in dense crowds. I boxed crowd-edge figures that the ground truth does not separate.
 
 ## Limitations
 
 - I curated 400 images to fit a low-resource laptop (8 GB RAM). Curation balanced the six classes; the subset does not represent COCO as a whole
 - One annotator worked on this set, so no inter-annotator agreement score exists yet. A 50-image cross-tool batch is the planned substitute
-- Person precision stops at 0.677 in dense-crowd images. One truck box also extends 5 px past the right edge in `000000007386.jpg` (`reports/validation_errors.csv`)
+- Person precision stops at 0.678 in dense-crowd images
 
 ## Screenshots
 
