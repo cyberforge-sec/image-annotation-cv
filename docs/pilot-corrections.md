@@ -1,4 +1,4 @@
-# Pilot Corrections — Frames 0–3 (Job #1)
+# Pilot Corrections: Frames 0-3 (Job #1)
 
 Audit method: annotations exported blind from CVAT job 1, compared
 against official COCO val2017 ground truth (subset GT) at IoU >= 0.5
@@ -9,14 +9,14 @@ Aggregate (4 frames): Precision 0.677 · Recall 0.590 · F1 0.630.
 
 Coordinates below are COCO `[x, y, w, h]` in the original image size.
 
-## Frame 0 — 000000001532.jpg (highway)
+## Frame 0: 000000001532.jpg (highway)
 
 - Essentially perfect: all 7 boxes matched at IoU >= 0.75.
 - Only miss: a 20x16 px truck under the bridge `[226, 391, 20, 16]`.
-  Below the 20 px guideline threshold — leave it unannotated
+  Below the 20 px guideline threshold. Leave it unannotated
   (recorded as a known, policy-consistent FN).
 
-## Frame 1 — 000000001584.jpg (red double-decker bus)
+## Frame 1: 000000001584.jpg (red double-decker bus)
 
 Problems: people visible through bus windows were mostly missed,
 and one wide box was drawn around the sidewalk group.
@@ -32,12 +32,12 @@ and one wide box was drawn around the sidewalk group.
 - Rule going forward: real people seen through glass are `person`;
   only people depicted on posters/ads are excluded.
 
-## Frame 2 — 000000002006.jpg
+## Frame 2: 000000002006.jpg
 
 - Add the missed person at the top-left edge: `[9, 52, 24, 24]`.
 - Everything else matched cleanly.
 
-## Frame 3 — 000000005001.jpg (ribbon-cutting crowd)
+## Frame 3: 000000005001.jpg (ribbon-cutting crowd)
 
 This is a dense overlapping crowd; several boxes merge two people
 into one or duplicate the same person.
@@ -58,13 +58,13 @@ into one or duplicate the same person.
 - Add missed GT persons: `[171, 31, 80, 154]` and
   `[208, 61, 89, 149]` (women behind the front row).
 - For inseparable overlapping crowd members, skip rather than
-  guess — per guidelines, a missed inseparable person costs
+  guess. Per the guidelines, a missed inseparable person costs
   recall once; a merged/wrong box costs precision too.
 
 ## Going forward (frames 4+)
 
 1. Always scan windows/glass and the far background for people
-   before moving to the next frame — the pilot's main recall loss.
+   before moving to the next frame. That habit caused the pilot's main recall loss.
 2. One box per person; never one box around a group.
 3. Keep boxes tight; shorten boxes that run past the subject
    into neighbours (the frame-3 person errors).
