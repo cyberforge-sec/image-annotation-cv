@@ -42,11 +42,11 @@ Rendered samples are in `figures/annotated_samples/` for the first 8 curated ima
 
 Pipeline (`scripts/`) as run on the completed annotation:
 
-- `validate_annotations.py` — schema/bounds/duplicate checks on exported COCO JSON
-- `annotation_statistics.py` — per-class and per-image box distributions
-- `visualize_annotations.py` — rendered boxes: mine vs. ground truth
-- `dataset_quality_report.py` — precision/recall/F1 per class at IoU ≥ 0.5 against official ground truth, mean IoU of matched boxes, FP/FN breakdown
-- `generate_charts.py` — chart images for boxes per class, boxes per image, and precision/recall/F1 per class
+- `validate_annotations.py`: schema, bounds, and duplicate checks on exported COCO JSON
+- `annotation_statistics.py`: per-class and per-image box distributions
+- `visualize_annotations.py`: rendered boxes (mine vs. ground truth)
+- `dataset_quality_report.py`: precision/recall/F1 per class at IoU ≥ 0.5 against official ground truth, mean IoU of matched boxes, FP/FN breakdown
+- `generate_charts.py`: chart images for boxes per class, boxes per image, and precision/recall/F1 per class
 
 Final audit (400 images, IoU >= 0.5, greedy matching per image/class):
 

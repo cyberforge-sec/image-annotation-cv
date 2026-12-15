@@ -1,4 +1,4 @@
-# Annotation Guidelines — Image Annotation CV
+# Annotation Guidelines: Image Annotation CV
 
 ## 1. Scope
 
@@ -14,24 +14,24 @@
 | `bicycle` | Bicycles visible in the scene, ridden or parked | Bicycle icons/logos on signs |
 | `car` | Passenger cars, taxis, vans/SUVs used as cars | Toy cars; cars printed on billboards |
 | `motorcycle` | Motorcycles/scooters with a rider or parked | Bicycles with motors added by poster art |
-| `bus` | Buses and large passenger coaches | — |
+| `bus` | Buses and large passenger coaches | None |
 | `truck` | Trucks, pickups, cargo vans | Cars misjudged at distance (use review pass) |
 
-When two classes are genuinely plausible, pick the most specific visible evidence and flag the image for the review pass; never leave two boxes with different classes on the same object.
+When two classes both fit, pick the class with the most specific visible evidence. Flag the image for review. Do not put two boxes with different classes on one object.
 
 ## 3. Bounding-box rules
 
 1. **Tight box:** the box edges touch the outermost visible pixels of the object. Include mirrors/handlebars that are part of the object; exclude shadows and reflections.
 2. **Visible extent:** box the *visible* part only. If an object is half-way out of frame, the box ends at the image edge and `truncated=true`.
 3. **Occlusion:** box the visible part across the occluder (edges at the extreme visible pixels) and set `occluded=true` if any part is hidden behind another object/person.
-4. **Minimum size:** skip objects whose visible height is under ~20 px — too unreliable to box consistently; note recurring misses in the QA report instead of guessing.
-5. **Crowds/ambiguity:** if individuals cannot be separated reliably, skip the group and record it in the review notes. Never draw one box around multiple people and label it `person`.
-6. **One object, one box; one box, one class.** No duplicates — the validation script rejects same-class boxes with IoU > 0.9 on one image.
+4. **Minimum size:** skip objects whose visible height is under ~20 px. Boxes around them vary too much between passes. Note recurring misses in the QA report instead of guessing.
+5. **Crowds/ambiguity:** if you cannot separate individuals with confidence, skip the group and record it in the review notes. Never draw one box around multiple people and label it `person`.
+6. **One object, one box; one box, one class.** No duplicates. The validation script rejects same-class boxes with IoU > 0.9 on one image.
 
 ## 4. Attributes (per box)
 
-- `occluded` — true if any part of the object is hidden
-- `truncated` — true if the object extends beyond the image border
+- `occluded`: set true when another object or person hides part of this object
+- `truncated`: set true when the object extends past the image border
 
 ## 5. Workflow in CVAT
 
@@ -44,5 +44,5 @@ When two classes are genuinely plausible, pick the most specific visible evidenc
 
 ## 6. Quality bar
 
-- Validation script must pass with zero schema/bounds errors before QA numbers are trusted.
-- Target for the first audit: precision and recall ≥ 0.85 at IoU 0.5 overall. Whatever the first audit actually measures is what gets published — including when it falls short, with the error analysis explaining why.
+- Run the validation script first. Fix every schema and bounds error before you trust QA numbers.
+- Target for the first audit: precision and recall ≥ 0.85 at IoU 0.5 overall. I publish the first audit result as measured, shortfalls and error analysis included.
