@@ -8,3 +8,7 @@ __pycache__/
 data/raw/
 data/images/
 data/curated/
+# Agent prompts are local working files, never commit them
+prompts/
+*prompt*.md
+*prompt*.txt
