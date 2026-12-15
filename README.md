@@ -1,14 +1,14 @@
 # Image Annotation & Dataset Quality Assessment
 
-> Status: completed — 400/400 images annotated manually in CVAT across 8 jobs (3,601 boxes), audited against official COCO ground truth. See Quality Assessment for measured results.
+> Status: completed. I annotated 400/400 images in CVAT across 8 jobs (3,601 boxes) and audited the result against official COCO ground truth. The Quality Assessment section has the numbers.
 
 ## Project Overview
 
-A professional image-annotation workflow: curate a small COCO subset, annotate bounding boxes independently (blind to ground truth), then audit the result quantitatively against the official COCO ground truth. The deliverable is not only labels, but a measured quality report — the core skill of a Machine Learning Annotator.
+I curated a 400-image COCO subset, drew bounding boxes without looking at the ground truth, and then measured the result against it. The repo contains the labels, the exporter scripts, and the audit. A reader can rerun the audit and check every number in the Quality Assessment section.
 
 ## Problem Statement
 
-Annotation quality determines downstream model quality, yet most portfolio projects stop at "I labeled some images". This project demonstrates the full loop: guidelines, annotation, independent review, automated validation, and error analysis (false positives/false negatives per class) with corrective iteration.
+Labels drive model quality. A loose box teaches the model the wrong extent. A missed person teaches it that people in crowds do not count. Most annotation portfolios show finished labels and stop there. I kept going: written guidelines, a blind annotation pass, a review pass, automated validation, and a per-class error breakdown against ground truth.
 
 ## Dataset Information
 
@@ -20,15 +20,15 @@ Annotation quality determines downstream model quality, yet most portfolio proje
 
 - Tight bounding boxes around the visible extent of each object
 - Attributes recorded per box: occluded, truncated
-- Objects below ~20 px height and ambiguous/crowd instances flagged, never guessed
-- Annotation performed blind to ground truth; ground truth is used only for the QA audit
+- I skipped objects under ~20 px tall. I skipped crowd figures I could not separate instead of guessing a box around the group
+- I worked blind to ground truth. Ground truth entered only at the audit step
 - A separate review pass on a different day, plus a 50-image cross-tool consistency batch in Label Studio
 
 ## Tools and Technologies
 
-- CVAT (self-hosted, Docker) — primary bounding-box annotation, export to COCO JSON
-- Label Studio (pip, Python 3.12 venv) — independent classification review and cross-tool consistency check
-- Python 3.12 — curation, validation, statistics, visualization, QA reporting (`Pillow`, `matplotlib`, `numpy`)
+- CVAT (self-hosted, Docker): bounding-box annotation and COCO JSON export
+- Label Studio (pip, Python 3.12 venv): classification review and cross-tool consistency check
+- Python 3.12: curation, validation, statistics, visualization, QA reporting (`Pillow`, `matplotlib`, `numpy`)
 
 ## Annotation Examples
 
@@ -59,13 +59,13 @@ Validation found exactly 1 remaining bounds error in 3,601 boxes (one truck box 
 
 ## Results
 
-Annotation completed for all 400 curated images (3,601 boxes). Exported COCO JSON: `data/exports/annotations_coco.json`. Measured quality is reported honestly above — strongest on bus/motorcycle/truck, weakest on bicycle (missed distant bikes) and on person precision in dense crowds, where partially visible figures were boxed more often than the ground truth separates them.
+I finished all 400 curated images: 3,601 boxes in `data/exports/annotations_coco.json`. Bus, motorcycle, and truck scored strongest (F1 0.88, 0.80, 0.78). Bicycle scored weakest (F1 0.655) because I missed 81 distant bikes. Person precision (0.677) suffered in dense crowds. I boxed crowd-edge figures that the ground truth does not separate.
 
 ## Limitations
 
-- Small curated subset (by design, for a low-resource laptop); class balance is enforced by curation, not guaranteed representative of COCO overall
-- Single annotator: inter-annotator agreement is approximated with a cross-tool consistency batch instead of a second human
-- Person precision is limited in dense-crowd images, where partially visible figures were annotated more often than the ground truth separates them; one truck box exceeds the image edge by 5 px (documented in `reports/validation_errors.csv`)
+- I curated 400 images to fit a low-resource laptop (8 GB RAM). Curation balanced the six classes; the subset does not represent COCO as a whole
+- One annotator worked on this set, so no inter-annotator agreement score exists yet. A 50-image cross-tool batch is the planned substitute
+- Person precision stops at 0.677 in dense-crowd images. One truck box also extends 5 px past the right edge in `000000007386.jpg` (`reports/validation_errors.csv`)
 
 ## Screenshots
 
