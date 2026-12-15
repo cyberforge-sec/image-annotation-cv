@@ -1,14 +1,3 @@
-#!/usr/bin/env python3
-"""Validate a COCO-format annotations JSON.
-
-Checks schema integrity, box geometry (positive size, inside image
-bounds when dimensions are known), category/image referential
-integrity, duplicate boxes (same image+class, IoU > 0.9), and missing
-image files when --images-dir is given.
-
-Exit code 1 if any error is found, 0 otherwise.
-"""
-
 import argparse
 import csv
 import json
@@ -36,7 +25,7 @@ def main() -> int:
     args = ap.parse_args()
 
     data = json.loads(Path(args.annotations).read_text())
-    errors = []  # (image_id, file_name, annotation_id, category, message)
+    errors = []
 
     cats = {}
     for c in data.get("categories", []):

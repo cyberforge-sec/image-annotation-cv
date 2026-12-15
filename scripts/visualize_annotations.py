@@ -1,11 +1,3 @@
-#!/usr/bin/env python3
-"""Render bounding boxes over images for visual inspection.
-
-Draws boxes from --annotations (green). With --gt, also draws the
-ground-truth boxes (red) on the same images so disagreements are
-visible at a glance. Output PNGs land in --out-dir.
-"""
-
 import argparse
 import json
 from pathlib import Path

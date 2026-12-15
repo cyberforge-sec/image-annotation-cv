@@ -1,13 +1,3 @@
-#!/usr/bin/env python3
-"""Audit my annotations against official COCO ground truth.
-
-Matching: per image and per class (matched by category *name*),
-greedy by descending IoU; a pair counts as TP at IoU >= threshold.
-Reports precision/recall/F1 per class and overall, mean IoU of
-matched boxes, and the full FP/FN listing. Writes a Markdown report,
-CSV files, and a precision/recall bar chart.
-"""
-
 import argparse
 import csv
 import json
@@ -33,7 +23,7 @@ def load(path):
     data = json.loads(Path(path).read_text())
     cats = {c["id"]: c["name"] for c in data.get("categories", [])}
     file_by_id = {im["id"]: im["file_name"] for im in data.get("images", [])}
-    by_key = defaultdict(list)  # (file_name, class_name) -> [bbox, ...]
+    by_key = defaultdict(list)
     for ann in data.get("annotations", []):
         key_img = file_by_id.get(ann["image_id"], str(ann["image_id"]))
         by_key[(key_img, cats.get(ann["category_id"], "?"))].append([float(v) for v in ann["bbox"]])
@@ -51,7 +41,7 @@ def main() -> int:
     mine, gt = load(args.mine), load(args.gt)
     classes = sorted({c for _f, c in mine} | {c for _f, c in gt})
     stats = {c: {"tp": 0, "fp": 0, "fn": 0, "iou_sum": 0.0} for c in classes}
-    errors = []  # (file_name, class, kind, bbox)
+    errors = []
 
     keys = set(mine) | set(gt)
     for (fname, cls) in keys:

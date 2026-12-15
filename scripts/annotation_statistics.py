@@ -1,12 +1,3 @@
-#!/usr/bin/env python3
-"""Dataset statistics for a COCO-format annotations JSON.
-
-Writes per-class statistics (count, size buckets, mean box size),
-per-image box-count distribution, and a Markdown summary.
-Size buckets follow the COCO convention by box area:
-small < 32^2, medium < 96^2, large >= 96^2.
-"""
-
 import argparse
 import csv
 import json

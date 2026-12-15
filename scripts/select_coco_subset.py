@@ -1,19 +1,3 @@
-#!/usr/bin/env python3
-"""Curate a small, class-balanced subset from COCO val2017.
-
-Reads the official instances JSON, keeps only target classes with
-non-crowd, reasonably-sized boxes, then greedily selects images that
-cover the rarest classes first (deterministic, seed fixed).
-
-Outputs:
-  - manifest CSV (image_id, file_name, n_target_boxes, classes_present)
-  - subset ground-truth JSON (selected images/annotations/categories only)
-Optionally copies the selected image files to --copy-to.
-
-The subset ground truth is for the QA audit only and must never be
-imported into the annotation task (annotation stays blind).
-"""
-
 import argparse
 import csv
 import json
@@ -24,7 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 TARGET_CLASSES = ["person", "bicycle", "car", "motorcycle", "bus", "truck"]
-MIN_BOX_SIDE = 10  # px; mirrors the guidelines' minimum-size rule
+MIN_BOX_SIDE = 10
 
 
 def main() -> int:
@@ -58,12 +42,12 @@ def main() -> int:
     images = {im["id"]: im for im in data["images"] if im["id"] in anns_by_image}
     rng = random.Random(args.seed)
     pool = list(images)
-    rng.shuffle(pool)  # deterministic tie-breaking
+    rng.shuffle(pool)
 
     selected: list[int] = []
     counts: Counter = Counter()
     remaining = set(pool)
-    # Greedy coverage: always take the image whose classes are currently rarest.
+
     while remaining and (len(selected) < args.target_images or any(counts[c] < args.min_instances for c in TARGET_CLASSES)):
         def rarity(img_id: int) -> float:
             present = {cats[a["category_id"]] for a in anns_by_image[img_id]}
@@ -75,7 +59,7 @@ def main() -> int:
         for a in anns_by_image[best]:
             counts[cats[a["category_id"]]] += 1
 
-    # Report minimum-instance guarantee honestly instead of failing silently.
+
     short = {c: counts[c] for c in TARGET_CLASSES if counts[c] < args.min_instances}
     if short:
         print(f"WARNING: classes below min instances after selection: {short}", file=sys.stderr)

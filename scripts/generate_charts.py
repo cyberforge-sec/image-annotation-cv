@@ -1,14 +1,3 @@
-#!/usr/bin/env python3
-"""Generate chart images from the annotated dataset and QA results.
-
-Reads the exported COCO JSON and reports/qa_per_class.csv, writes:
-  - reports/chart_boxes_per_class.png
-  - reports/chart_boxes_per_image.png
-  - reports/chart_precision_recall.png
-Colors follow the OpenDesign "ant" tokens used by the local CVAT
-UI override (accent #d32029, muted #697386, success #22a06b).
-"""
-
 import argparse
 import csv
 import json
@@ -47,7 +36,7 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     classes = [c["name"] for c in sorted(data["categories"], key=lambda c: c["name"])]
 
-    # Boxes per class
+
     fig, ax = plt.subplots(figsize=(9, 4.2))
     bars = ax.bar(classes, [per_class[c] for c in classes], color=ACCENT, width=0.62)
     bar_labels(ax, bars)
@@ -58,7 +47,7 @@ def main() -> int:
     fig.savefig(out_dir / "chart_boxes_per_class.png", dpi=160)
     plt.close(fig)
 
-    # Boxes per image distribution
+
     buckets = ["0", "1", "2", "3-5", "6-10", ">10"]
     hist = Counter()
     for im in data["images"]:
@@ -76,7 +65,7 @@ def main() -> int:
     fig.savefig(out_dir / "chart_boxes_per_image.png", dpi=160)
     plt.close(fig)
 
-    # Precision / recall / F1 per class from the QA audit
+
     rows = list(csv.DictReader(Path(args.qa_csv).open()))
     rows.sort(key=lambda r: r["category"])
     labels = [r["category"] for r in rows]
