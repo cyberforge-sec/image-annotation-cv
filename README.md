@@ -69,8 +69,12 @@ I finished all 400 curated images: 3,601 boxes in `data/exports/annotations_coco
 
 ## Screenshots
 
-- `screenshots/tasks-page.jpg` — CVAT task list with the completed task
-- `screenshots/annotation-editor-rectangle.jpg` — annotation editor with the rectangle tool and label/shape chooser
+- `screenshots/tasks-page.jpg`: CVAT task list for the completed task
+- `screenshots/task-jobs-completed.jpg`: task detail page. All 8 jobs show stage `annotation`, state `completed`, assignee `adiva`
+- `screenshots/job1-frame0-annotated.jpg`: Job 1 editor on the first image. Seven `car` boxes from the finished annotation are visible
+- `screenshots/annotation-editor-rectangle.jpg`: annotation editor with the rectangle tool and label/shape chooser
+
+Screenshots are unedited captures from the local CVAT instance used for this project.
 
 ## Reproducibility Instructions
 
