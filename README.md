@@ -46,20 +46,18 @@ Pipeline (`scripts/`) as run on the completed annotation:
 - `annotation_statistics.py` — per-class and per-image box distributions
 - `visualize_annotations.py` — rendered boxes: mine vs. ground truth
 - `dataset_quality_report.py` — precision/recall/F1 per class at IoU ≥ 0.5 against official ground truth, mean IoU of matched boxes, FP/FN breakdown
+- `generate_charts.py` — chart images for boxes per class, boxes per image, and precision/recall/F1 per class
 
 Final audit (400 images, IoU >= 0.5, greedy matching per image/class):
 
-| Class | TP | FP | FN | Precision | Recall | F1 | Mean IoU |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| bicycle | 147 | 74 | 81 | 0.665 | 0.645 | 0.655 | 0.783 |
-| bus | 199 | 27 | 29 | 0.881 | 0.873 | 0.877 | 0.890 |
-| car | 602 | 238 | 245 | 0.717 | 0.711 | 0.714 | 0.819 |
-| motorcycle | 191 | 60 | 38 | 0.761 | 0.834 | 0.796 | 0.779 |
-| person | 1,237 | 590 | 334 | 0.677 | 0.787 | 0.728 | 0.799 |
-| truck | 193 | 43 | 68 | 0.818 | 0.740 | 0.777 | 0.840 |
+![Precision, recall, and F1 per class](reports/chart_precision_recall.png)
+
+![Annotated boxes per class](reports/chart_boxes_per_class.png)
+
+![Images by boxes per image](reports/chart_boxes_per_image.png)
 
 **Overall: Precision 0.713 · Recall 0.764 · F1 0.738 · mean matched IoU 0.812** (TP=2,569, FP=1,032, FN=795).
-Validation found exactly 1 remaining bounds error in 3,601 boxes (one truck box 5 px beyond the right edge in `000000007386.jpg`; see `reports/validation_errors.csv`), and zero duplicates. Full detail: `reports/qa_report.md`, `reports/qa_per_class.csv`, `reports/qa_errors.csv`, `reports/qa_precision_recall.png`, `reports/statistics_summary.md`.
+Validation found exactly 1 remaining bounds error in 3,601 boxes (one truck box 5 px beyond the right edge in `000000007386.jpg`; see `reports/validation_errors.csv`), and zero duplicates. Full detail: `reports/qa_report.md`, `reports/qa_per_class.csv`, `reports/qa_errors.csv`, `reports/chart_precision_recall.png`, `reports/chart_boxes_per_class.png`, `reports/chart_boxes_per_image.png`, `reports/statistics_summary.md`.
 
 ## Results
 
