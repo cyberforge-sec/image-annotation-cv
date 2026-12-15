@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# Raw third-party data is never committed; see data/DATASET_SOURCE.md
+*.zip
+*.tar.gz
+data/raw/
+data/images/
+data/curated/
