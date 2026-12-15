@@ -81,12 +81,21 @@ I finished all 400 curated images: 3,601 boxes in `data/exports/annotations_coco
 
 ![Job 1 editor on the first image, seven car boxes visible](screenshots/job1-frame0-annotated.jpg)
 
-- `screenshots/tasks-list-8-done.jpg`: task list. Task #1 shows "8 done / 8 total" with a full progress bar
-- `screenshots/task-detail-jobs-top.jpg`: task detail page, jobs 8-6. Stage `acceptance`, state `completed`, assignee `adiva`
-- `screenshots/task-detail-jobs-bottom.jpg`: task detail page, jobs 5-1 with the same stage, state, and assignee
-- `screenshots/job1-frame0-annotated.jpg`: Job 1 editor on the first image. Seven `car` boxes from the finished annotation are visible
-- `screenshots/job2-frame50-annotated.jpg`: Job 2 editor on frame 50. Ten boxes span the `car` and `person` labels
-- `screenshots/annotation-editor-rectangle.jpg`: annotation editor at the start of work, rectangle tool popover open
+![Job 2 editor on frame 50, ten boxes visible](screenshots/job2-frame50-annotated.jpg)
+
+![Job 3 editor on frame 100, bus on a city street with car and person boxes](screenshots/job3-frame100-annotated.jpg)
+
+![Job 4 editor on frame 150, person and motorcycle boxes on a motocross rider](screenshots/job4-frame150-annotated.jpg)
+
+![Job 5 editor on frame 200, person boxes on a baseball field scene](screenshots/job5-frame200-annotated.jpg)
+
+![Job 6 editor on frame 250, bus and car boxes in front of a church](screenshots/job6-frame250-annotated.jpg)
+
+![Job 7 editor on frame 300, bus and truck boxes on parked buses](screenshots/job7-frame300-annotated.jpg)
+
+![Job 8 editor on frame 350, person boxes on a man with a horse](screenshots/job8-frame350-annotated.jpg)
+
+One annotated frame from each job is in `screenshots/` (`job1-frame0-annotated.jpg` through `job8-frame350-annotated.jpg`). `annotation-editor-rectangle.jpg` shows the editor at the start of work, with the rectangle tool popover open.
 
 Screenshots are unedited captures from the local CVAT instance used for this project.
 
