@@ -8,7 +8,7 @@ I curated a 400-image COCO subset, drew bounding boxes without looking at the gr
 
 ## Problem Statement
 
-Labels drive model quality. A loose box teaches the model the wrong extent. A missed person teaches it that people in crowds do not count. Most annotation portfolios show finished labels and stop there. I kept going: written guidelines, a blind annotation pass, a review pass, automated validation, and a per-class error breakdown against ground truth.
+Labels drive model quality. A loose box teaches the model the wrong extent. A missed person teaches it that people in crowds do not count. Most annotation portfolios show finished labels and stop there. I kept going: written guidelines, a blind annotation pass, a pilot correction pass, automated validation, and a per-class error breakdown against ground truth.
 
 ## Dataset Information
 
@@ -22,12 +22,12 @@ Labels drive model quality. A loose box teaches the model the wrong extent. A mi
 - Attributes recorded per box: occluded, truncated
 - I skipped objects under ~20 px tall. I skipped crowd figures I could not separate instead of guessing a box around the group
 - I worked blind to ground truth. Ground truth entered only at the audit step
-- A separate review pass on a different day, plus a 50-image cross-tool consistency batch in Label Studio
+- A correction pass on the pilot frames after the first audit. A full review pass and a 50-image cross-tool consistency batch in Label Studio remain planned work
 
 ## Tools and Technologies
 
 - CVAT (self-hosted, Docker): bounding-box annotation and COCO JSON export
-- Label Studio (pip, Python 3.12 venv): classification review and cross-tool consistency check
+- Label Studio (pip, Python 3.12 venv): planned for a 50-image cross-tool consistency check (not run yet)
 - Python 3.12: curation, validation, statistics, visualization, QA reporting (`Pillow`, `matplotlib`, `numpy`)
 
 ## Annotation Examples
