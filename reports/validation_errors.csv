@@ -1,0 +1,2 @@
+image_id,file_name,annotation_id,category,error
+7386,000000007386.jpg,73,truck,box exceeds image bounds (600x400): x+w=605.0 y+h=235.0

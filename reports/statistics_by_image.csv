@@ -1,0 +1,7 @@
+boxes_per_image_bucket,images
+0,0
+1,6
+2,35
+3-5,107
+6-10,123
+>10,129
